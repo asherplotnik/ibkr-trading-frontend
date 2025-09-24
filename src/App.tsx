@@ -4,25 +4,25 @@ import './App.css'
 
 function App() {
   const [useRealData, setUseRealData] = useState(false);
-  const { chartData, positions, loading, error, refreshData } = usePortfolioData(useRealData);
+  const { positions, loading, error, refreshData } = usePortfolioData(useRealData);
 
 
   if (loading) {
     return (
       <div className="app">
         <div className="card">
-          <h1>IBKR Trading Bot - Portfolio Chart</h1>
+          <h1>IBKR Trading Bot - Portfolio</h1>
           <div className="loading">Loading portfolio data...</div>
         </div>
       </div>
     );
   }
 
-  if (error && !chartData) {
+  if (error && positions.length === 0) {
     return (
       <div className="app">
         <div className="card">
-          <h1>IBKR Trading Bot - Portfolio Chart</h1>
+          <h1>IBKR Trading Bot - Portfolio</h1>
           <div className="error">
             <p>Error loading data: {error}</p>
             <button onClick={refreshData}>Retry</button>
@@ -32,12 +32,12 @@ function App() {
     );
   }
 
-  if (!chartData) {
+  if (positions.length === 0) {
     return (
       <div className="app">
         <div className="card">
-          <h1>IBKR Trading Bot - Portfolio Chart</h1>
-          <div className="error">No chart data available</div>
+          <h1>IBKR Trading Bot - Portfolio</h1>
+          <div className="error">No positions available</div>
         </div>
       </div>
     );
@@ -47,7 +47,7 @@ function App() {
     <div className="app">
       <div className="card">
         <div className="header">
-          <h1>IBKR Trading Bot - Portfolio Chart</h1>
+          <h1>IBKR Trading Bot - Portfolio</h1>
           <div className="controls">
             <button 
               className={`toggle ${!useRealData ? 'active' : ''}`}
@@ -67,7 +67,7 @@ function App() {
           </div>
         </div>
         
-        {error && chartData && (
+        {error && positions.length > 0 && (
           <div className="warning">
             <p>⚠️ {error}</p>
           </div>

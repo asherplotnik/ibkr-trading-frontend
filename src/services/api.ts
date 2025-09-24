@@ -10,11 +10,6 @@ export interface Position {
   unrealizedPnlPercent: number;
 }
 
-export interface PriceData {
-  symbol: string;
-  prices: number[];
-  timestamps: number[];
-}
 
 export interface ApiResponse<T> {
   success: boolean;
@@ -250,53 +245,6 @@ export class TradingBotAPI {
     }
   }
 
-  // Get price history for symbols
-  async getPriceHistory(symbols: string[], _timeRange: string = '10d'): Promise<ApiResponse<PriceData[]>> {
-    try {
-      // Mock price data for all 20 symbols with realistic movements
-      const mockPriceData: PriceData[] = symbols.map(symbol => {
-        const basePrices = {
-          NVDA: [150, 155, 160, 165, 170, 172, 174, 176, 178, 180],
-          TSLA: [300, 310, 320, 330, 340, 345, 350, 355, 358, 360],
-          MSFT: [400, 402, 404, 406, 408, 410, 412, 414, 416, 420],
-          PLTR: [100, 102, 104, 106, 108, 110, 112, 114, 116, 120],
-          QQQ: [400, 402, 404, 406, 408, 410, 412, 414, 416, 420],
-          AAPL: [175, 180, 185, 190, 195, 200, 202, 204, 206, 210],
-          GOOGL: [135, 138, 140, 142, 144, 146, 148, 149, 150, 150],
-          AMZN: [150, 152, 154, 156, 158, 160, 162, 163, 164, 165],
-          META: [460, 470, 480, 490, 500, 510, 520, 530, 535, 540],
-          NFLX: [470, 475, 480, 485, 490, 492, 494, 496, 498, 500],
-          AMD: [120, 122, 124, 126, 128, 130, 131, 132, 133, 135],
-          INTC: [48, 48.5, 49, 49.5, 50, 50.5, 51, 51.5, 52, 52],
-          CRM: [270, 275, 280, 285, 290, 292, 294, 296, 298, 300],
-          ORCL: [120, 122, 124, 126, 128, 129, 130, 130, 130, 130],
-          ADBE: [560, 565, 570, 575, 580, 585, 590, 595, 598, 600],
-          PYPL: [70, 71, 72, 73, 74, 74.5, 75, 75, 75, 75],
-          UBER: [72, 73, 74, 75, 76, 77, 78, 79, 80, 80],
-          SPOT: [270, 275, 280, 285, 290, 292, 294, 296, 298, 300],
-          SQ: [90, 91, 92, 93, 94, 94.5, 95, 95, 95, 95],
-          ZM: [100, 102, 104, 106, 108, 109, 110, 110, 110, 110]
-        };
-
-        return {
-          symbol,
-          prices: basePrices[symbol as keyof typeof basePrices] || [],
-          timestamps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-        };
-      });
-
-      return {
-        success: true,
-        data: mockPriceData
-      };
-    } catch (error) {
-      return {
-        success: false,
-        data: [],
-        error: error instanceof Error ? error.message : 'Unknown error'
-      };
-    }
-  }
 
   // Get real positions (for production)
   async getRealPositions(): Promise<ApiResponse<Position[]>> {
@@ -321,35 +269,6 @@ export class TradingBotAPI {
     }
   }
 
-  // Get real price history (for production)
-  async getRealPriceHistory(symbols: string[], timeRange: string = '10d'): Promise<ApiResponse<PriceData[]>> {
-    try {
-      const response = await fetch(`${this.baseUrl}/price-history`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ symbols, timeRange })
-      });
-      
-      const data = await response.json();
-      
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to fetch price history');
-      }
-
-      return {
-        success: true,
-        data: data.priceData || []
-      };
-    } catch (error) {
-      return {
-        success: false,
-        data: [],
-        error: error instanceof Error ? error.message : 'Unknown error'
-      };
-    }
-  }
 }
 
 // Export a default instance
