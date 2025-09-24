@@ -151,27 +151,44 @@
   background: #111319;
   border: 1px solid #2a2e39;
   border-radius: 8px;
-  padding: 12px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
+  min-height: 120px;
+  transition: all 0.2s ease;
+}
+
+.position-card:hover {
+  border-color: #3a4150;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .symbol {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 16px;
   color: #e6e6e6;
+  margin-bottom: 4px;
 }
 
-.price {
-  font-size: 16px;
+.current-price {
+  font-size: 20px;
   font-weight: 600;
   color: #e6e6e6;
+  margin-bottom: 2px;
+}
+
+.buy-price {
+  font-size: 12px;
+  color: #a7b0c0;
+  margin-bottom: 4px;
 }
 
 .pnl {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
+  margin-bottom: 4px;
 }
 
 .pnl.positive {
@@ -185,4 +202,5 @@
 .size {
   font-size: 11px;
   color: #a7b0c0;
+  margin-top: auto;
 }

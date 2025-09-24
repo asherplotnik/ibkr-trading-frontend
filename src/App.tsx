@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import PortfolioChart from './components/PortfolioChart'
 import { usePortfolioData } from './hooks/usePortfolioData'
 import './App.css'
 
 function App() {
   const [useRealData, setUseRealData] = useState(false);
-  const [colorKey] = useState(0);
   const { chartData, positions, loading, error, refreshData } = usePortfolioData(useRealData);
 
 
@@ -75,20 +73,14 @@ function App() {
           </div>
         )}
         
-        <PortfolioChart 
-          time={chartData.time}
-          series={chartData.series}
-          buys={chartData.buys}
-          colorKey={colorKey.toString()}
-        />
-        
         <div className="positions-summary">
           <h3>Current Positions</h3>
           <div className="positions-grid">
             {positions.map(position => (
               <div key={position.symbol} className="position-card">
                 <div className="symbol">{position.symbol}</div>
-                <div className="price">${position.currentPrice.toFixed(2)}</div>
+                <div className="current-price">${position.currentPrice.toFixed(2)}</div>
+                <div className="buy-price">Buy: ${position.buyPrice.toFixed(2)}</div>
                 <div className={`pnl ${position.unrealizedPnl >= 0 ? 'positive' : 'negative'}`}>
                   {position.unrealizedPnl >= 0 ? '+' : ''}${position.unrealizedPnl.toFixed(2)} ({position.unrealizedPnlPercent.toFixed(2)}%)
                 </div>
