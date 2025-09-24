@@ -126,9 +126,6 @@ function App() {
                 if (currentPrice <= stopPrice) {
                   stopLossClass = 'stop-loss-critical';
                   stopLossText = `🚨 STOP LOSS TRIGGERED! Price: $${currentPrice.toFixed(2)} ≤ Stop: $${stopPrice.toFixed(2)}`;
-                } else if (distance <= 1) {
-                  stopLossClass = 'stop-loss-critical';
-                  stopLossText = `⚠️ Stop Loss at: $${stopPrice.toFixed(2)} (${Math.abs(distance).toFixed(1)}% away)`;
                 } else if (distance <= 3) {
                   stopLossClass = 'stop-loss-warning';
                   stopLossText = `Stop Loss at: $${stopPrice.toFixed(2)} (${Math.abs(distance).toFixed(1)}% away)`;
