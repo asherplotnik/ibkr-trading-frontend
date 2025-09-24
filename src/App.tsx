@@ -182,15 +182,15 @@ function App() {
                       <span className="label">Total Winnings:</span>
                       <span className="value positive">+${totalWinnings.toFixed(2)}</span>
                     </div>
-                    <div className="total-losses">
-                      <span className="label">Total Losses:</span>
-                      <span className="value negative">-${totalLosses.toFixed(2)}</span>
-                    </div>
                     <div className="net-balance">
                       <span className="label">Net Balance:</span>
                       <span className={`value ${netBalance >= 0 ? 'positive' : 'negative'}`}>
                         {netBalance >= 0 ? '+' : ''}${netBalance.toFixed(2)}
                       </span>
+                    </div>
+                    <div className="total-losses">
+                      <span className="label">Total Losses:</span>
+                      <span className="value negative">-${totalLosses.toFixed(2)}</span>
                     </div>
                   </div>
                   
