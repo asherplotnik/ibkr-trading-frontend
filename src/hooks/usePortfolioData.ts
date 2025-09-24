@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { tradingBotAPI, type Position, type DashboardData } from '../services/api';
+import { tradingBotAPI, type Position, type Order, type DashboardData } from '../services/api';
 
 export const usePortfolioData = (useRealData: boolean = false) => {
   const [positions, setPositions] = useState<Position[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
   const [totalCash, setTotalCash] = useState<number>(50000);
   const [totalValue, setTotalValue] = useState<number>(0);
   const [totalPnL, setTotalPnL] = useState<number>(0);
@@ -43,6 +44,7 @@ export const usePortfolioData = (useRealData: boolean = false) => {
       }
 
       setPositions(dashboardResponse.data.positions);
+      setOrders(dashboardResponse.data.orders);
       setTotalCash(dashboardResponse.data.portfolio.cash);
       setTotalValue(dashboardResponse.data.portfolio.totalValue);
       setTotalPnL(dashboardResponse.data.portfolio.totalPnL);
@@ -65,6 +67,7 @@ export const usePortfolioData = (useRealData: boolean = false) => {
 
   return {
     positions,
+    orders,
     totalCash,
     totalValue,
     totalPnL,

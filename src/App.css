@@ -165,6 +165,22 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+.position-card.stop-loss-warning {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #1a1f2e 0%, #2a1f1e 100%);
+}
+
+.position-card.stop-loss-critical {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, #1a1f2e 0%, #2e1a1a 100%);
+  animation: pulse-warning 2s infinite;
+}
+
+@keyframes pulse-warning {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
 .total-card {
   background: linear-gradient(135deg, #1a1f2e 0%, #2a3142 100%);
   border: 2px solid #4a5568;
