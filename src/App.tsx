@@ -81,12 +81,10 @@ function App() {
               <div className="symbol">TOTAL PORTFOLIO</div>
               {(() => {
                 const totalCurrent = positions.reduce((sum, pos) => {
-                  const value = (pos.currentPrice || 0) * (pos.quantity || 0);
-                  return sum + (isNaN(value) ? 0 : value);
+                  return sum + (pos.marketValue || 0);
                 }, 0);
                 const totalInvested = positions.reduce((sum, pos) => {
-                  const value = (pos.buyPrice || 0) * (pos.quantity || 0);
-                  return sum + (isNaN(value) ? 0 : value);
+                  return sum + (pos.totalCost || 0);
                 }, 0);
                 const totalPnl = totalCurrent - totalInvested;
                 const percentage = totalInvested > 0 ? ((totalCurrent - totalInvested) / totalInvested) * 100 : 0;
@@ -111,10 +109,10 @@ function App() {
               <div key={position.symbol} className="position-card">
                 <div className="symbol">{position.symbol}</div>
                 <div className="current-price">${position.currentPrice.toFixed(2)}</div>
-                <div className="buy-price">Buy: ${position.buyPrice.toFixed(2)}</div>
-                <div className="buy-date">Purchased: {new Date(position.boughtAt).toLocaleDateString()}</div>
-                <div className={`pnl ${position.unrealizedPnl >= 0 ? 'positive' : 'negative'}`}>
-                  {position.unrealizedPnl >= 0 ? '+' : ''}${position.unrealizedPnl.toFixed(2)} ({position.unrealizedPnlPercent.toFixed(2)}%)
+                <div className="buy-price">Avg: ${position.avgPrice.toFixed(2)}</div>
+                <div className="buy-date">Purchased: {new Date(position.entryTime).toLocaleDateString()}</div>
+                <div className={`pnl ${position.unrealizedPnL >= 0 ? 'positive' : 'negative'}`}>
+                  {position.unrealizedPnL >= 0 ? '+' : ''}${position.unrealizedPnL.toFixed(2)} ({((position.unrealizedPnL / position.totalCost) * 100).toFixed(2)}%)
                 </div>
                 <div className="size">{position.quantity} shares</div>
               </div>

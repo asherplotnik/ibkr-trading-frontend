@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { tradingBotAPI, type Position, type PortfolioData } from '../services/api';
+import { tradingBotAPI, type Position, type DashboardData } from '../services/api';
 
 export const usePortfolioData = (useRealData: boolean = false) => {
   const [positions, setPositions] = useState<Position[]>([]);
@@ -12,35 +12,35 @@ export const usePortfolioData = (useRealData: boolean = false) => {
       setLoading(true);
       setError(null);
 
-      let portfolioResponse: { success: boolean; data: PortfolioData; error?: string };
+      let dashboardResponse: { success: boolean; data: DashboardData; error?: string };
 
       if (useRealData) {
         // Try real data first, fall back to demo if it fails
         try {
-          portfolioResponse = await tradingBotAPI.getRealPortfolioData();
-          if (!portfolioResponse.success) {
-            throw new Error(portfolioResponse.error || 'Real API unavailable');
+          dashboardResponse = await tradingBotAPI.getRealPortfolioData();
+          if (!dashboardResponse.success) {
+            throw new Error(dashboardResponse.error || 'Real API unavailable');
           }
         } catch (realError) {
           console.warn('Real API failed, falling back to demo data:', realError);
           setError(`Real API unavailable: ${realError instanceof Error ? realError.message : 'Unknown error'}. Showing demo data.`);
           
           // Fall back to demo data
-          portfolioResponse = await tradingBotAPI.getPortfolioData();
-          if (!portfolioResponse.success) {
-            throw new Error(portfolioResponse.error || 'Failed to fetch demo portfolio data');
+          dashboardResponse = await tradingBotAPI.getDashboardData();
+          if (!dashboardResponse.success) {
+            throw new Error(dashboardResponse.error || 'Failed to fetch demo dashboard data');
           }
         }
       } else {
         // Use demo data
-        portfolioResponse = await tradingBotAPI.getPortfolioData();
-        if (!portfolioResponse.success) {
-          throw new Error(portfolioResponse.error || 'Failed to fetch demo portfolio data');
+        dashboardResponse = await tradingBotAPI.getDashboardData();
+        if (!dashboardResponse.success) {
+          throw new Error(dashboardResponse.error || 'Failed to fetch demo dashboard data');
         }
       }
 
-      setPositions(portfolioResponse.data.positions);
-      setTotalCash(portfolioResponse.data.totalCash);
+      setPositions(dashboardResponse.data.positions);
+      setTotalCash(dashboardResponse.data.portfolio.cash);
 
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error occurred');
