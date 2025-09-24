@@ -3,8 +3,7 @@ export interface Position {
   symbol: string;
   currentPrice: number;
   buyPrice: number;
-  buyTime: number;
-  buyDate: string;
+  boughtAt: string; // ISO 8601 DateTime format (MongoDB style)
   size: number;
   unrealizedPnl: number;
   unrealizedPnlPercent: number;
@@ -34,8 +33,7 @@ export class TradingBotAPI {
           symbol: 'NVDA',
           currentPrice: 180,
           buyPrice: 150,
-          buyTime: 2,
-          buyDate: '2024-01-15',
+          boughtAt: '2024-01-15T09:30:00.000Z',
           size: 8,
           unrealizedPnl: 240,
           unrealizedPnlPercent: 20.0
@@ -44,8 +42,7 @@ export class TradingBotAPI {
           symbol: 'TSLA',
           currentPrice: 360,
           buyPrice: 300,
-          buyTime: 1,
-          buyDate: '2024-01-16',
+          boughtAt: '2024-01-16T10:15:00.000Z',
           size: 6,
           unrealizedPnl: 360,
           unrealizedPnlPercent: 20.0
@@ -54,8 +51,7 @@ export class TradingBotAPI {
           symbol: 'MSFT',
           currentPrice: 420,
           buyPrice: 400,
-          buyTime: 3,
-          buyDate: '2024-01-14',
+          boughtAt: '2024-01-14T14:45:00.000Z',
           size: 4,
           unrealizedPnl: 80,
           unrealizedPnlPercent: 5.0
@@ -64,8 +60,7 @@ export class TradingBotAPI {
           symbol: 'PLTR',
           currentPrice: 120,
           buyPrice: 100,
-          buyTime: 4,
-          buyDate: '2024-01-13',
+          boughtAt: '2024-01-13T11:20:00.000Z',
           size: 12,
           unrealizedPnl: 240,
           unrealizedPnlPercent: 20.0
@@ -74,8 +69,7 @@ export class TradingBotAPI {
           symbol: 'QQQ',
           currentPrice: 420,
           buyPrice: 400,
-          buyTime: 2,
-          buyDate: '2024-01-15',
+          boughtAt: '2024-01-15T13:10:00.000Z',
           size: 3,
           unrealizedPnl: 60,
           unrealizedPnlPercent: 5.0
@@ -84,8 +78,7 @@ export class TradingBotAPI {
           symbol: 'AAPL',
           currentPrice: 210,
           buyPrice: 175,
-          buyTime: 1,
-          buyDate: '2024-01-16',
+          boughtAt: '2024-01-16T08:45:00.000Z',
           size: 10,
           unrealizedPnl: 350,
           unrealizedPnlPercent: 20.0
@@ -94,8 +87,7 @@ export class TradingBotAPI {
           symbol: 'GOOGL',
           currentPrice: 150,
           buyPrice: 135,
-          buyTime: 3,
-          buyDate: '2024-01-14',
+          boughtAt: '2024-01-14T16:30:00.000Z',
           size: 5,
           unrealizedPnl: 75,
           unrealizedPnlPercent: 11.1
@@ -104,8 +96,7 @@ export class TradingBotAPI {
           symbol: 'AMZN',
           currentPrice: 165,
           buyPrice: 150,
-          buyTime: 2,
-          buyDate: '2024-01-15',
+          boughtAt: '2024-01-15T12:00:00.000Z',
           size: 7,
           unrealizedPnl: 105,
           unrealizedPnlPercent: 10.0
@@ -114,8 +105,7 @@ export class TradingBotAPI {
           symbol: 'META',
           currentPrice: 540,
           buyPrice: 460,
-          buyTime: 1,
-          buyDate: '2024-01-16',
+          boughtAt: '2024-01-16T15:20:00.000Z',
           size: 3,
           unrealizedPnl: 240,
           unrealizedPnlPercent: 17.4
@@ -124,8 +114,7 @@ export class TradingBotAPI {
           symbol: 'NFLX',
           currentPrice: 500,
           buyPrice: 470,
-          buyTime: 4,
-          buyDate: '2024-01-13',
+          boughtAt: '2024-01-13T10:05:00.000Z',
           size: 4,
           unrealizedPnl: 120,
           unrealizedPnlPercent: 6.4
@@ -134,8 +123,7 @@ export class TradingBotAPI {
           symbol: 'AMD',
           currentPrice: 135,
           buyPrice: 120,
-          buyTime: 2,
-          buyDate: '2024-01-15',
+          boughtAt: '2024-01-15T11:15:00.000Z',
           size: 15,
           unrealizedPnl: 225,
           unrealizedPnlPercent: 12.5
@@ -144,8 +132,7 @@ export class TradingBotAPI {
           symbol: 'INTC',
           currentPrice: 52,
           buyPrice: 48,
-          buyTime: 3,
-          buyDate: '2024-01-14',
+          boughtAt: '2024-01-14T13:25:00.000Z',
           size: 20,
           unrealizedPnl: 80,
           unrealizedPnlPercent: 8.3
@@ -154,8 +141,7 @@ export class TradingBotAPI {
           symbol: 'CRM',
           currentPrice: 300,
           buyPrice: 270,
-          buyTime: 1,
-          buyDate: '2024-01-16',
+          boughtAt: '2024-01-16T09:10:00.000Z',
           size: 6,
           unrealizedPnl: 180,
           unrealizedPnlPercent: 11.1
@@ -164,8 +150,7 @@ export class TradingBotAPI {
           symbol: 'ORCL',
           currentPrice: 130,
           buyPrice: 120,
-          buyTime: 2,
-          buyDate: '2024-01-15',
+          boughtAt: '2024-01-15T14:40:00.000Z',
           size: 8,
           unrealizedPnl: 80,
           unrealizedPnlPercent: 8.3
@@ -174,8 +159,7 @@ export class TradingBotAPI {
           symbol: 'ADBE',
           currentPrice: 600,
           buyPrice: 560,
-          buyTime: 1,
-          buyDate: '2024-01-16',
+          boughtAt: '2024-01-16T11:50:00.000Z',
           size: 2,
           unrealizedPnl: 80,
           unrealizedPnlPercent: 7.1
@@ -184,8 +168,7 @@ export class TradingBotAPI {
           symbol: 'PYPL',
           currentPrice: 75,
           buyPrice: 70,
-          buyTime: 4,
-          buyDate: '2024-01-13',
+          boughtAt: '2024-01-13T15:35:00.000Z',
           size: 25,
           unrealizedPnl: 125,
           unrealizedPnlPercent: 7.1
@@ -194,8 +177,7 @@ export class TradingBotAPI {
           symbol: 'UBER',
           currentPrice: 80,
           buyPrice: 72,
-          buyTime: 3,
-          buyDate: '2024-01-14',
+          boughtAt: '2024-01-14T12:50:00.000Z',
           size: 12,
           unrealizedPnl: 96,
           unrealizedPnlPercent: 11.1
@@ -204,8 +186,7 @@ export class TradingBotAPI {
           symbol: 'SPOT',
           currentPrice: 300,
           buyPrice: 270,
-          buyTime: 2,
-          buyDate: '2024-01-15',
+          boughtAt: '2024-01-15T10:25:00.000Z',
           size: 5,
           unrealizedPnl: 150,
           unrealizedPnlPercent: 11.1
@@ -214,8 +195,7 @@ export class TradingBotAPI {
           symbol: 'SQ',
           currentPrice: 95,
           buyPrice: 90,
-          buyTime: 4,
-          buyDate: '2024-01-13',
+          boughtAt: '2024-01-13T16:15:00.000Z',
           size: 18,
           unrealizedPnl: 90,
           unrealizedPnlPercent: 5.6
@@ -224,8 +204,7 @@ export class TradingBotAPI {
           symbol: 'ZM',
           currentPrice: 110,
           buyPrice: 100,
-          buyTime: 3,
-          buyDate: '2024-01-14',
+          boughtAt: '2024-01-14T14:05:00.000Z',
           size: 15,
           unrealizedPnl: 150,
           unrealizedPnlPercent: 10.0
