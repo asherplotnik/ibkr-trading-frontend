@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import PortfolioChart from './components/PortfolioChart'
 import { usePortfolioData } from './hooks/usePortfolioData'
 import './App.css'
@@ -18,7 +18,7 @@ function App() {
     );
   }
 
-  if (error) {
+  if (error && !chartData) {
     return (
       <div className="app">
         <div className="card">
@@ -66,6 +66,12 @@ function App() {
             </button>
           </div>
         </div>
+        
+        {error && chartData && (
+          <div className="warning">
+            <p>⚠️ {error}</p>
+          </div>
+        )}
         
         <PortfolioChart 
           time={chartData.time}

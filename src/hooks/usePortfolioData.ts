@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { tradingBotAPI, Position, PriceData } from '../services/api';
+import { tradingBotAPI, type Position, type PriceData } from '../services/api';
 
 export interface ChartData {
   time: number[];
@@ -18,26 +18,53 @@ export const usePortfolioData = (useRealData: boolean = false) => {
       setLoading(true);
       setError(null);
 
-      // Fetch positions
-      const positionsResponse = useRealData 
-        ? await tradingBotAPI.getRealPositions()
-        : await tradingBotAPI.getDemoPositions();
+      let positionsResponse;
+      let priceResponse;
 
-      if (!positionsResponse.success) {
-        throw new Error(positionsResponse.error || 'Failed to fetch positions');
+      if (useRealData) {
+        // Try real data first, fall back to demo if it fails
+        try {
+          positionsResponse = await tradingBotAPI.getRealPositions();
+          if (!positionsResponse.success) {
+            throw new Error(positionsResponse.error || 'Real API unavailable');
+          }
+          
+          const symbols = positionsResponse.data.map(pos => pos.symbol);
+          priceResponse = await tradingBotAPI.getRealPriceHistory(symbols);
+          if (!priceResponse.success) {
+            throw new Error(priceResponse.error || 'Real price data unavailable');
+          }
+        } catch (realError) {
+          console.warn('Real API failed, falling back to demo data:', realError);
+          setError(`Real API unavailable: ${realError instanceof Error ? realError.message : 'Unknown error'}. Showing demo data.`);
+          
+          // Fall back to demo data
+          positionsResponse = await tradingBotAPI.getDemoPositions();
+          if (!positionsResponse.success) {
+            throw new Error(positionsResponse.error || 'Failed to fetch demo positions');
+          }
+          
+          const symbols = positionsResponse.data.map(pos => pos.symbol);
+          priceResponse = await tradingBotAPI.getPriceHistory(symbols);
+          if (!priceResponse.success) {
+            throw new Error(priceResponse.error || 'Failed to fetch demo price history');
+          }
+        }
+      } else {
+        // Use demo data
+        positionsResponse = await tradingBotAPI.getDemoPositions();
+        if (!positionsResponse.success) {
+          throw new Error(positionsResponse.error || 'Failed to fetch demo positions');
+        }
+
+        const symbols = positionsResponse.data.map(pos => pos.symbol);
+        priceResponse = await tradingBotAPI.getPriceHistory(symbols);
+        if (!priceResponse.success) {
+          throw new Error(priceResponse.error || 'Failed to fetch demo price history');
+        }
       }
 
       setPositions(positionsResponse.data);
-
-      // Extract symbols and fetch price history
-      const symbols = positionsResponse.data.map(pos => pos.symbol);
-      const priceResponse = useRealData
-        ? await tradingBotAPI.getRealPriceHistory(symbols)
-        : await tradingBotAPI.getPriceHistory(symbols);
-
-      if (!priceResponse.success) {
-        throw new Error(priceResponse.error || 'Failed to fetch price history');
-      }
 
       // Transform data for chart
       const time = priceResponse.data[0]?.timestamps || [];

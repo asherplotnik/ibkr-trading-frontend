@@ -32,34 +32,52 @@ export class TradingBotAPI {
   // Get demo positions
   async getDemoPositions(): Promise<ApiResponse<Position[]>> {
     try {
-      // For now, return mock data that matches our chart example
+      // Demo positions with the specified buy prices
       const mockPositions: Position[] = [
         {
-          symbol: 'AAPL',
-          currentPrice: 163,
-          buyPrice: 152,
+          symbol: 'NVDA',
+          currentPrice: 165,
+          buyPrice: 150,
           buyTime: 2,
-          size: 10,
-          unrealizedPnl: 110,
-          unrealizedPnlPercent: 7.24
-        },
-        {
-          symbol: 'MSFT',
-          currentPrice: 308,
-          buyPrice: 300,
-          buyTime: 1,
-          size: 5,
-          unrealizedPnl: 40,
-          unrealizedPnlPercent: 2.67
+          size: 8,
+          unrealizedPnl: 120,
+          unrealizedPnlPercent: 8.0
         },
         {
           symbol: 'TSLA',
-          currentPrice: 745,
-          buyPrice: 705,
+          currentPrice: 315,
+          buyPrice: 300,
+          buyTime: 1,
+          size: 6,
+          unrealizedPnl: 90,
+          unrealizedPnlPercent: 5.0
+        },
+        {
+          symbol: 'MSFT',
+          currentPrice: 420,
+          buyPrice: 400,
           buyTime: 3,
-          size: 2,
+          size: 4,
           unrealizedPnl: 80,
-          unrealizedPnlPercent: 5.67
+          unrealizedPnlPercent: 5.0
+        },
+        {
+          symbol: 'PLTR',
+          currentPrice: 95,
+          buyPrice: 100,
+          buyTime: 4,
+          size: 12,
+          unrealizedPnl: -60,
+          unrealizedPnlPercent: -5.0
+        },
+        {
+          symbol: 'QQQ',
+          currentPrice: 415,
+          buyPrice: 400,
+          buyTime: 2,
+          size: 3,
+          unrealizedPnl: 45,
+          unrealizedPnlPercent: 3.75
         }
       ];
 
@@ -77,14 +95,16 @@ export class TradingBotAPI {
   }
 
   // Get price history for symbols
-  async getPriceHistory(symbols: string[], timeRange: string = '10d'): Promise<ApiResponse<PriceData[]>> {
+  async getPriceHistory(symbols: string[], _timeRange: string = '10d'): Promise<ApiResponse<PriceData[]>> {
     try {
-      // Mock price data that matches our chart example
+      // Mock price data for the new symbols with realistic movements
       const mockPriceData: PriceData[] = symbols.map(symbol => {
         const basePrices = {
-          AAPL: [150, 152, 151, 153, 155, 157, 160, 162, 161, 163],
-          MSFT: [300, 302, 301, 299, 298, 300, 305, 307, 306, 308],
-          TSLA: [700, 710, 705, 715, 720, 725, 730, 735, 740, 745]
+          NVDA: [145, 148, 150, 152, 155, 158, 160, 162, 163, 165],
+          TSLA: [295, 298, 300, 302, 305, 308, 310, 312, 314, 315],
+          MSFT: [395, 398, 400, 402, 405, 408, 410, 412, 414, 420],
+          PLTR: [105, 103, 100, 98, 96, 94, 95, 97, 96, 95],
+          QQQ: [395, 398, 400, 402, 405, 408, 410, 412, 414, 415]
         };
 
         return {

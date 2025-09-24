@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect } from 'react';
 import './PortfolioChart.css';
 
 interface BuyPoint {
@@ -27,19 +27,21 @@ const PortfolioChart: React.FC<PortfolioChartProps> = ({
   series,
   buys,
   palette = {
-    AAPL: '#22d3ee',
-    MSFT: '#f59e0b', 
-    TSLA: '#ef4444',
-    TOTAL: '#ffffff'
+    NVDA: '#22d3ee',  // cyan
+    TSLA: '#ef4444',  // red
+    MSFT: '#f59e0b',  // amber/orange
+    PLTR: '#8b5cf6',  // purple
+    QQQ: '#10b981',   // emerald
+    TOTAL: '#ffffff'  // white
   }
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
-  const [weightBySize, setWeightBySize] = useState(true);
+  const weightBySize = true; // Always use size weighting
 
   const W = 1100;
   const H = 520;
-  const pad = { l: 20, r: 20, t: 24, b: 50 };
+  const pad = { l: 8, r: 8, t: 8, b: 20 };
   const plotW = W - pad.l - pad.r;
   const plotH = H - pad.t - pad.b;
 
@@ -334,12 +336,7 @@ const PortfolioChart: React.FC<PortfolioChartProps> = ({
         </div>
         
         <div className="footer">
-          <button 
-            className={`toggle ${weightBySize ? 'active' : ''}`}
-            onClick={() => setWeightBySize(!weightBySize)}
-          >
-            {weightBySize ? 'Size Weighted' : 'Equal Weight'}
-          </button>
+          {/* Size weighting is always enabled */}
         </div>
       </div>
       
