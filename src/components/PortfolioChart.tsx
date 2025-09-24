@@ -1,4 +1,5 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
+import { generateColorPalette } from '../utils/colorCache';
 import './PortfolioChart.css';
 
 interface BuyPoint {
@@ -20,23 +21,38 @@ interface PortfolioChartProps {
   series: SeriesData;
   buys: BuyData;
   palette?: { [key: string]: string };
+  colorKey?: string; // Key to force palette regeneration
 }
+
 
 const PortfolioChart: React.FC<PortfolioChartProps> = ({
   time,
   series,
   buys,
-  palette = {
-    NVDA: '#22d3ee',  // cyan
-    TSLA: '#ef4444',  // red
-    MSFT: '#f59e0b',  // amber/orange
-    PLTR: '#8b5cf6',  // purple
-    QQQ: '#10b981',   // emerald
-    TOTAL: '#ffffff'  // white
-  }
+  palette: propPalette,
+  colorKey
 }) => {
+  // Generate dynamic palette based on available symbols with caching
+  const symbols = Object.keys(series);
+  const [palette, setPalette] = useState(() => propPalette || generateColorPalette(symbols));
+
+  // Regenerate palette when colorKey changes (e.g., when cache is cleared)
+  useEffect(() => {
+    if (!propPalette) {
+      setPalette(generateColorPalette(symbols));
+    }
+  }, [colorKey, propPalette]); // Removed symbols from dependencies to prevent infinite loop
+
+  // Debug logging (only log when palette actually changes)
+  useEffect(() => {
+    console.log('🔍 PortfolioChart Debug:');
+    console.log('  - Symbols:', symbols);
+    console.log('  - Palette:', palette);
+    console.log('  - ColorKey:', colorKey);
+  }, [palette, colorKey]); // Only log when these actually change
   const svgRef = useRef<SVGSVGElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const lastLoggedPalette = useRef<string>('');
   const weightBySize = true; // Always use size weighting
 
   const W = 1100;
@@ -233,6 +249,14 @@ const PortfolioChart: React.FC<PortfolioChartProps> = ({
     svg.appendChild(totalPath);
 
     // Draw each series
+    const currentPaletteString = JSON.stringify(palette);
+    const shouldLog = currentPaletteString !== lastLoggedPalette.current;
+    
+    if (shouldLog) {
+      console.log('🎨 Drawing series with palette:', palette);
+      lastLoggedPalette.current = currentPaletteString;
+    }
+    
     for (const [sym, arr] of Object.entries(series)) {
       let d = '';
       for (let i = 0; i < arr.length; i++) {

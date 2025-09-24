@@ -1,11 +1,26 @@
 import { useState } from 'react'
 import PortfolioChart from './components/PortfolioChart'
 import { usePortfolioData } from './hooks/usePortfolioData'
+import { clearColorCache, getAllCachedColors } from './utils/colorCache'
 import './App.css'
 
 function App() {
   const [useRealData, setUseRealData] = useState(false);
+  const [colorKey, setColorKey] = useState(0);
   const { chartData, positions, loading, error, refreshData } = usePortfolioData(useRealData);
+
+  const handleClearColorCache = () => {
+    clearColorCache();
+    // Force palette regeneration by changing colorKey
+    setColorKey(prev => prev + 1);
+  };
+
+  const handleShowCachedColors = () => {
+    const cached = getAllCachedColors();
+    console.log('Cached colors:', cached);
+    console.log('Current colorKey:', colorKey);
+    alert(`Cached colors: ${JSON.stringify(cached, null, 2)}\nColorKey: ${colorKey}`);
+  };
 
   if (loading) {
     return (
@@ -64,6 +79,12 @@ function App() {
             <button onClick={refreshData} className="refresh-btn">
               Refresh
             </button>
+            <button onClick={handleShowCachedColors} className="debug-btn" title="Show cached colors in console">
+              Show Colors
+            </button>
+            <button onClick={handleClearColorCache} className="debug-btn" title="Clear color cache and regenerate">
+              Clear Colors
+            </button>
           </div>
         </div>
         
@@ -77,6 +98,7 @@ function App() {
           time={chartData.time}
           series={chartData.series}
           buys={chartData.buys}
+          colorKey={colorKey.toString()}
         />
         
         <div className="positions-summary">
