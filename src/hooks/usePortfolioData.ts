@@ -3,7 +3,10 @@ import { tradingBotAPI, type Position, type DashboardData } from '../services/ap
 
 export const usePortfolioData = (useRealData: boolean = false) => {
   const [positions, setPositions] = useState<Position[]>([]);
-  const [totalCash, setTotalCash] = useState<number>(50000); // Default total cash
+  const [totalCash, setTotalCash] = useState<number>(50000);
+  const [totalValue, setTotalValue] = useState<number>(0);
+  const [totalPnL, setTotalPnL] = useState<number>(0);
+  const [dayPnL, setDayPnL] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,6 +44,9 @@ export const usePortfolioData = (useRealData: boolean = false) => {
 
       setPositions(dashboardResponse.data.positions);
       setTotalCash(dashboardResponse.data.portfolio.cash);
+      setTotalValue(dashboardResponse.data.portfolio.totalValue);
+      setTotalPnL(dashboardResponse.data.portfolio.totalPnL);
+      setDayPnL(dashboardResponse.data.portfolio.dayPnL);
 
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error occurred');
@@ -60,6 +66,9 @@ export const usePortfolioData = (useRealData: boolean = false) => {
   return {
     positions,
     totalCash,
+    totalValue,
+    totalPnL,
+    dayPnL,
     loading,
     error,
     refreshData

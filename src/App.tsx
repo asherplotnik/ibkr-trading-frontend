@@ -4,7 +4,7 @@ import './App.css'
 
 function App() {
   const [useRealData, setUseRealData] = useState(false);
-  const { positions, totalCash, loading, error, refreshData } = usePortfolioData(useRealData);
+  const { positions, totalCash, totalValue, totalPnL, dayPnL, loading, error, refreshData } = usePortfolioData(useRealData);
 
 
   if (loading) {
@@ -87,7 +87,7 @@ function App() {
                   return sum + (pos.totalCost || 0);
                 }, 0);
                 const totalPnl = totalCurrent - totalInvested;
-                const percentage = totalInvested > 0 ? ((totalCurrent - totalInvested) / totalInvested) * 100 : 0;
+                const percentage = totalInvested > 0 ? (totalPnl / totalInvested) * 100 : 0;
                 const availableCash = (totalCash || 0) - totalInvested;
                 
                 return (
