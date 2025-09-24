@@ -1,0 +1,5 @@
+i have installed a frontend react typesript + SWC the purpose is a frontend to an api i have built. its a trading bot api.
+it has demo endpoints and real endpoints.
+
+first i want to create a chart of my  demo positions. i have a template chartExample.html as an example of the chart i want to create.
+its in contex/chartExample.html

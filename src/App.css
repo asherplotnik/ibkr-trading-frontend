@@ -1,0 +1,158 @@
+#root {
+  margin: 0;
+  padding: 0;
+  background: #0b0b0f;
+  color: #e6e6e6;
+  min-height: 100vh;
+}
+
+.app {
+  background: #0b0b0f;
+  color: #e6e6e6;
+  min-height: 100vh;
+}
+
+.card {
+  background: #111319;
+  border-radius: 16px;
+  padding: 10px 11px;
+  margin: 10px;
+  height: calc(100vh - 20px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: #e6e6e6;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.toggle {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #0f1117;
+  border: 1px solid #22283a;
+  color: #e6e6e6;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.toggle:hover {
+  background: #1a1d26;
+  border-color: #3a4150;
+}
+
+.toggle.active {
+  background: #22d3ee;
+  color: #0b0b0f;
+  border-color: #22d3ee;
+}
+
+.refresh-btn {
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #0f1117;
+  border: 1px solid #22283a;
+  color: #e6e6e6;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.refresh-btn:hover {
+  background: #1a1d26;
+  border-color: #3a4150;
+}
+
+.loading, .error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #a7b0c0;
+  font-size: 14px;
+}
+
+.error p {
+  margin-bottom: 10px;
+}
+
+.positions-summary {
+  margin-top: 20px;
+  padding: 16px;
+  background: #0f1117;
+  border-radius: 12px;
+  border: 1px solid #22283a;
+}
+
+.positions-summary h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #e6e6e6;
+}
+
+.positions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.position-card {
+  background: #111319;
+  border: 1px solid #2a2e39;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.symbol {
+  font-weight: 700;
+  font-size: 14px;
+  color: #e6e6e6;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e6e6e6;
+}
+
+.pnl {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pnl.positive {
+  color: #10b981;
+}
+
+.pnl.negative {
+  color: #ef4444;
+}
+
+.size {
+  font-size: 11px;
+  color: #a7b0c0;
+}

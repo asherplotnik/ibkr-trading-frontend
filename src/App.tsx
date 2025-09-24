@@ -1,0 +1,96 @@
+import React, { useState } from 'react'
+import PortfolioChart from './components/PortfolioChart'
+import { usePortfolioData } from './hooks/usePortfolioData'
+import './App.css'
+
+function App() {
+  const [useRealData, setUseRealData] = useState(false);
+  const { chartData, positions, loading, error, refreshData } = usePortfolioData(useRealData);
+
+  if (loading) {
+    return (
+      <div className="app">
+        <div className="card">
+          <h1>IBKR Trading Bot - Portfolio Chart</h1>
+          <div className="loading">Loading portfolio data...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="app">
+        <div className="card">
+          <h1>IBKR Trading Bot - Portfolio Chart</h1>
+          <div className="error">
+            <p>Error loading data: {error}</p>
+            <button onClick={refreshData}>Retry</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!chartData) {
+    return (
+      <div className="app">
+        <div className="card">
+          <h1>IBKR Trading Bot - Portfolio Chart</h1>
+          <div className="error">No chart data available</div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+      <div className="card">
+        <div className="header">
+          <h1>IBKR Trading Bot - Portfolio Chart</h1>
+          <div className="controls">
+            <button 
+              className={`toggle ${!useRealData ? 'active' : ''}`}
+              onClick={() => setUseRealData(false)}
+            >
+              Demo Data
+            </button>
+            <button 
+              className={`toggle ${useRealData ? 'active' : ''}`}
+              onClick={() => setUseRealData(true)}
+            >
+              Real Data
+            </button>
+            <button onClick={refreshData} className="refresh-btn">
+              Refresh
+            </button>
+          </div>
+        </div>
+        
+        <PortfolioChart 
+          time={chartData.time}
+          series={chartData.series}
+          buys={chartData.buys}
+        />
+        
+        <div className="positions-summary">
+          <h3>Current Positions</h3>
+          <div className="positions-grid">
+            {positions.map(position => (
+              <div key={position.symbol} className="position-card">
+                <div className="symbol">{position.symbol}</div>
+                <div className="price">${position.currentPrice.toFixed(2)}</div>
+                <div className={`pnl ${position.unrealizedPnl >= 0 ? 'positive' : 'negative'}`}>
+                  {position.unrealizedPnl >= 0 ? '+' : ''}${position.unrealizedPnl.toFixed(2)} ({position.unrealizedPnlPercent.toFixed(2)}%)
+                </div>
+                <div className="size">{position.size} shares</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default App

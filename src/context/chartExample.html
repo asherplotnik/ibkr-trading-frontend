@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Portfolio Line Chart (Dark)</title>
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --panel: #111319;
+    --grid: #2a2e39;
+    --axis: #8892a6;
+    --text: #e6e6e6;
+    --muted: #a7b0c0;
+  }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  }
+  .wrap {
+    max-width: 90%; margin: 10px auto; padding: 4px;
+    height: calc(100vh - 20px); /* Full height minus margins */
+  }
+  .card {
+    background: var(--panel); border-radius: 16px; 
+    padding: 10px 11px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 10px 0; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 14px;}
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px;}
+  .legend .item { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; background:#0f1117; border-radius: 10px; border:1px solid #22283a;}
+  .swatch { width: 18px; height: 4px; border-radius: 2px;}
+  .note { color: var(--muted); font-size: 12px; margin-top: 10px;}
+  .footer { margin-top: 12px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .toggle { cursor:pointer; padding:6px 10px; border-radius:10px; background:#0f1117; border:1px solid #22283a; }
+  svg { width: 100%; height: 100%; flex: 1; display: block; min-height: 0; }
+  .axis text { fill: var(--axis); font-size: 11px; }
+  .grid line { stroke: var(--grid); stroke-width: 1; }
+  .axis path, .axis line { stroke: var(--axis); stroke-width: 1; }
+  .tooltip {
+    position: fixed; pointer-events: none; background: #111319; border:1px solid #2b3245; color:#e7e9ef;
+    padding: 6px 8px; border-radius: 8px; font-size: 12px; display:none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div style="padding: 16px 20px; flex-shrink: 0;">
+      <div class="subtitle">Dark theme • dots = buy (hollow) & current (solid) • dashed = total</div>
+    </div>
+    <svg id="chart" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Portfolio chart"></svg>
+    <div style="padding: 16px 20px; flex-shrink: 0;">
+      <div class="legend" id="legend"></div>
+      <div class="footer">
+      </div>
+    </div>
+  </div>
+</div> 
+
+<div class="tooltip" id="tip"></div>
+
+<script>
+// ====================== DATA (EDIT ME) ======================
+// time points (labels on X axis). Can be dates or numbers.
+const time = [1,2,3,4,5,6,7,8,9,10];
+
+// Price series per symbol (all arrays must be same length as time)
+const series = {
+  AAPL: [150,152,151,153,155,157,160,162,161,163],
+  MSFT: [300,302,301,299,298,300,305,307,306,308],
+  TSLA: [700,710,705,715,720,725,730,735,740,745],
+};
+
+// Buy points: day index (1-based to match labels above) and buy price
+const buys = {
+  AAPL: { t:2, price:152, size: 10 },  // size = shares (for weighting)
+  MSFT: { t:1, price:300, size: 5 },
+  TSLA: { t:3, price:705, size: 2 },
+};
+
+// Colors chosen for clarity (including for common color-blindness)
+const palette = {
+  AAPL: '#22d3ee',  // cyan
+  MSFT: '#f59e0b',  // amber/orange
+  TSLA: '#ef4444',  // red
+  TOTAL: '#ffffff'  // white
+};
+// ==================== END DATA SECTION =====================
+
+// ------------------- Utility helpers -------------------
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs={}, children=[]) {
+  const e = document.createElementNS(svgNS, tag);
+  for (const [k,v] of Object.entries(attrs)) e.setAttribute(k, v);
+  for (const c of children) e.appendChild(c);
+  return e;
+}
+
+// Compute total line (size-weight only)
+let weightBySize = true;
+function computeTotalLine() {
+  const symbols = Object.keys(series);
+  const n = time.length;
+  const totals = new Array(n).fill(0);
+  if (weightBySize) {
+    // weight by current position market value at each time
+    // For simplicity, use initial sizes and each series price at index
+    for (let i = 0; i < n; i++) {
+      let sumVal = 0, sumSize = 0;
+      for (const s of symbols) {
+        const size = buys[s]?.size ?? 1;
+        const price = series[s][i];
+        sumVal += price * size;
+        sumSize += size;
+      }
+      totals[i] = sumVal / Math.max(sumSize, 1);
+    }
+  } else {
+    for (let i = 0; i < n; i++) {
+      let sum = 0;
+      for (const s of symbols) sum += series[s][i];
+      totals[i] = sum / symbols.length;
+    }
+  }
+  return totals;
+}
+
+function unrealizedPct(symbol) {
+  const b = buys[symbol];
+  if (!b) return 0;
+  const last = series[symbol][series[symbol].length - 1];
+  return (last - b.price) / b.price * 100;
+}
+
+// ------------------- Drawing -------------------
+const svg = document.getElementById('chart');
+const W = 1100, H = 520;
+const pad = { l: 20, r: 20, t: 24, b: 50 };
+const plotW = W - pad.l - pad.r;
+const plotH = H - pad.t - pad.b;
+
+// scales
+function getYdomain() {
+  let lo = +Infinity, hi = -Infinity;
+  for (const arr of Object.values(series)) {
+    for (const v of arr) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  }
+  // include total line range too
+  for (const v of computeTotalLine()) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  // add some padding
+  const span = hi - lo || 1;
+  lo -= span * 0.05;
+  hi += span * 0.05;
+  return [lo, hi];
+}
+function scaleX(i) {
+  return pad.l + (i/(time.length-1)) * plotW;
+}
+function scaleY(y) {
+  const [lo, hi] = getYdomain();
+  return pad.t + (1 - (y - lo)/(hi - lo)) * plotH;
+}
+
+// clear svg
+function clearSvg() { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+
+function draw() {
+  clearSvg();
+
+  // Background panel rounded
+  const bg = el('rect', {x:0, y:0, width:W, height:H, rx:16, fill:'#0d0f15'});
+  svg.appendChild(bg);
+
+  // Grid (horizontal)
+  const grid = el('g', {'class':'grid'});
+  const ticks = 6;
+  const [yMin, yMax] = getYdomain();
+  for (let i=0;i<=ticks;i++) {
+    const y = pad.t + (i/ticks)*plotH;
+    grid.appendChild(el('line', {x1:pad.l, y1:y, x2:W-pad.r, y2:y, stroke:'#2a2e39'}));
+    const val = (yMax - (i/ticks)*(yMax-yMin));
+    const lbl = document.createElementNS(svgNS,'text');
+    lbl.setAttribute('x', pad.l - 2);
+    lbl.setAttribute('y', y + 4);
+    lbl.setAttribute('fill', '#8892a6');
+    lbl.setAttribute('text-anchor','end');
+    lbl.setAttribute('font-size','11');
+    lbl.textContent = val.toFixed(0);
+    svg.appendChild(lbl);
+  }
+  svg.appendChild(grid);
+
+  // X-axis labels
+  for (let i=0; i<time.length; i++) {
+    const x = scaleX(i);
+    const lbl = document.createElementNS(svgNS,'text');
+    lbl.setAttribute('x', x);
+    lbl.setAttribute('y', H - pad.b + 20);
+    lbl.setAttribute('fill', '#8892a6');
+    lbl.setAttribute('text-anchor','middle');
+    lbl.setAttribute('font-size','11');
+    lbl.textContent = time[i];
+    svg.appendChild(lbl);
+  }
+
+  // Axis lines
+  svg.appendChild(el('line', {x1:pad.l, y1:pad.t, x2:pad.l, y2:H-pad.b, stroke:'#8892a6'}));
+  svg.appendChild(el('line', {x1:pad.l, y1:H-pad.b, x2:W-pad.r, y2:H-pad.b, stroke:'#8892a6'}));
+
+  // Lines per symbol
+  const tip = document.getElementById('tip');
+  function addPointHover(node, payload) {
+    node.addEventListener('mouseenter', e => {
+      tip.style.display = 'block';
+      tip.innerHTML = payload;
+    });
+    node.addEventListener('mousemove', e => {
+      tip.style.left = (e.clientX + 12) + 'px';
+      tip.style.top  = (e.clientY + 12) + 'px';
+    });
+    node.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  }
+
+  const total = computeTotalLine();
+
+  // draw total first (thick dashed white)
+  let d = '';
+  for (let i=0;i<total.length;i++) {
+    const x = scaleX(i), y = scaleY(total[i]);
+    d += (i===0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+  }
+  const totalPath = el('path', { d, fill:'none', stroke: palette.TOTAL, 'stroke-width': 3, 'stroke-dasharray':'10 6', 'opacity':'0.95' });
+  svg.appendChild(totalPath);
+
+  // draw each series
+  for (const [sym, arr] of Object.entries(series)) {
+    let d = '';
+    for (let i=0;i<arr.length;i++) {
+      const x = scaleX(i), y = scaleY(arr[i]);
+      d += (i===0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+    }
+    const path = el('path', { d, fill:'none', stroke: palette[sym] || '#7dd3fc', 'stroke-width': 2.2 });
+    svg.appendChild(path);
+
+    // buy dot (hollow)
+    const b = buys[sym];
+    if (b) {
+      const x = scaleX(b.t-1), y = scaleY(b.price);
+      const buyDot = el('circle', { cx:x, cy:y, r:5.5, fill: '#0b0b0f', stroke: palette[sym] || '#7dd3fc', 'stroke-width': 2 });
+      addPointHover(buyDot, `<b>${sym}</b><br/>Buy @ ${b.price} on ${time[b.t-1]}`);
+      svg.appendChild(buyDot);
+    }
+
+    // current dot (solid)
+    const cx = scaleX(arr.length-1), cy = scaleY(arr[arr.length-1]);
+    const curDot = el('circle', { cx:cx, cy:cy, r:6.5, fill: palette[sym] || '#7dd3fc', stroke: '#000', 'stroke-width': 1.2 });
+    const pct = unrealizedPct(sym).toFixed(1);
+    addPointHover(curDot, `<b>${sym}</b><br/>Current: ${arr[arr.length-1]}<br/>Unrealized: ${pct}%`);
+    svg.appendChild(curDot);
+  }
+
+  renderLegend();
+}
+
+function renderLegend() {
+  const legend = document.getElementById('legend');
+  legend.innerHTML = '';
+  // per symbol
+  for (const sym of Object.keys(series)) {
+    const item = document.createElement('div');
+    item.className = 'item';
+    const sw = document.createElement('div');
+    sw.className = 'swatch';
+    sw.style.background = palette[sym] || '#7dd3fc';
+    item.appendChild(sw);
+    const pct = unrealizedPct(sym).toFixed(1);
+    const label = document.createElement('span');
+    label.textContent = `${sym} (${pct}%)`;
+    item.appendChild(label);
+    legend.appendChild(item);
+  }
+  // total
+  const tot = document.createElement('div');
+  tot.className = 'item';
+  const sw2 = document.createElement('div');
+  sw2.className = 'swatch';
+  sw2.style.background = 'linear-gradient(90deg, #fff 0, #fff 50%, transparent 50%)';
+  sw2.style.borderBottom = '2px dashed #fff';
+  tot.appendChild(sw2);
+  const totalPct = totalUnrealizedPct(weightBySize).toFixed(1);
+  const lbl2 = document.createElement('span');
+  lbl2.textContent = `Total (${ totalPct }%)`;
+  tot.appendChild(lbl2);
+  legend.appendChild(tot);
+}
+
+function totalUnrealizedPct(weighted) {
+  const syms = Object.keys(series);
+  let acc = 0, wsum = 0;
+  for (const s of syms) {
+    const b = buys[s]; if (!b) continue;
+    const pct = unrealizedPct(s);
+    const w = weighted ? (b.size ?? 1) * (series[s][series[s].length-1]) : 1; // market value weight
+    acc += pct * w;
+    wsum += w;
+  }
+  return wsum ? acc / wsum : 0;
+}
+
+// Chart is now always size-weighted
+
+// initial draw
+draw();
+</script>
+</body>
+</html>
