@@ -165,6 +165,30 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+.total-card {
+  background: linear-gradient(135deg, #1a1f2e 0%, #2a3142 100%);
+  border: 2px solid #4a5568;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.total-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+}
+
+.total-card:hover {
+  border-color: #5a6578;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
 .symbol {
   font-weight: 700;
   font-size: 16px;
@@ -208,5 +232,44 @@
 .size {
   font-size: 11px;
   color: #a7b0c0;
+  margin-top: auto;
+}
+
+/* Total card specific styles */
+.total-card .symbol {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.total-card .current-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.total-card .buy-value {
+  font-size: 14px;
+  color: #cbd5e0;
+  margin-bottom: 2px;
+}
+
+.total-card .buy-date {
+  font-size: 12px;
+  color: #a0aec0;
+  margin-bottom: 4px;
+}
+
+.total-card .pnl {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.total-card .size {
+  font-size: 12px;
+  color: #a0aec0;
   margin-top: auto;
 }

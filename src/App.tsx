@@ -76,6 +76,19 @@ function App() {
         <div className="positions-summary">
           <h3>Current Positions</h3>
           <div className="positions-grid">
+            {/* Total Portfolio Card */}
+            <div className="position-card total-card">
+              <div className="symbol">TOTAL PORTFOLIO</div>
+              <div className="current-value">${positions.reduce((sum, pos) => sum + (pos.currentPrice * pos.size), 0).toLocaleString()}</div>
+              <div className="buy-value">Invested: ${positions.reduce((sum, pos) => sum + (pos.buyPrice * pos.size), 0).toLocaleString()}</div>
+              <div className="buy-date">Positions: {positions.length} stocks</div>
+              <div className={`pnl ${positions.reduce((sum, pos) => sum + pos.unrealizedPnl, 0) >= 0 ? 'positive' : 'negative'}`}>
+                {positions.reduce((sum, pos) => sum + pos.unrealizedPnl, 0) >= 0 ? '+' : ''}${positions.reduce((sum, pos) => sum + pos.unrealizedPnl, 0).toLocaleString()} ({((positions.reduce((sum, pos) => sum + pos.unrealizedPnl, 0) / positions.reduce((sum, pos) => sum + (pos.buyPrice * pos.size), 0)) * 100).toFixed(2)}%)
+              </div>
+              <div className="size">Cash Available: $10,000</div>
+            </div>
+            
+            {/* Individual Stock Cards */}
             {positions.map(position => (
               <div key={position.symbol} className="position-card">
                 <div className="symbol">{position.symbol}</div>
