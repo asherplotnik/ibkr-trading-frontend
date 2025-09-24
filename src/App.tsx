@@ -79,13 +79,30 @@ function App() {
             {/* Total Portfolio Card */}
             <div className="position-card total-card">
               <div className="symbol">TOTAL PORTFOLIO</div>
-              <div className="current-value">${positions.reduce((sum, pos) => sum + (pos.currentPrice * pos.size), 0).toLocaleString()}</div>
-              <div className="buy-value">Invested: ${positions.reduce((sum, pos) => sum + (pos.buyPrice * pos.size), 0).toLocaleString()}</div>
-              <div className="buy-date">Positions: {positions.length} stocks</div>
-              <div className={`pnl ${positions.reduce((sum, pos) => sum + pos.unrealizedPnl, 0) >= 0 ? 'positive' : 'negative'}`}>
-                {positions.reduce((sum, pos) => sum + pos.unrealizedPnl, 0) >= 0 ? '+' : ''}${positions.reduce((sum, pos) => sum + pos.unrealizedPnl, 0).toLocaleString()} ({((positions.reduce((sum, pos) => sum + pos.unrealizedPnl, 0) / positions.reduce((sum, pos) => sum + (pos.buyPrice * pos.size), 0)) * 100).toFixed(2)}%)
-              </div>
-              <div className="size">Cash Available: $10,000</div>
+              {(() => {
+                const totalCurrent = positions.reduce((sum, pos) => {
+                  const value = (pos.currentPrice || 0) * (pos.quantity || 0);
+                  return sum + (isNaN(value) ? 0 : value);
+                }, 0);
+                const totalInvested = positions.reduce((sum, pos) => {
+                  const value = (pos.buyPrice || 0) * (pos.quantity || 0);
+                  return sum + (isNaN(value) ? 0 : value);
+                }, 0);
+                const totalPnl = positions.reduce((sum, pos) => sum + (pos.unrealizedPnl || 0), 0);
+                const percentage = totalInvested > 0 ? ((totalCurrent - totalInvested) / totalInvested) * 100 : 0;
+                
+                return (
+                  <>
+                    <div className="current-value">${totalCurrent.toLocaleString()}</div>
+                    <div className="buy-value">Invested: ${totalInvested.toLocaleString()}</div>
+                    <div className="buy-date">Positions: {positions.length} stocks</div>
+                    <div className={`pnl ${totalPnl >= 0 ? 'positive' : 'negative'}`}>
+                      {totalPnl >= 0 ? '+' : ''}${totalPnl.toLocaleString()} ({percentage.toFixed(2)}%)
+                    </div>
+                    <div className="size">Cash Available: $10,000</div>
+                  </>
+                );
+              })()}
             </div>
             
             {/* Individual Stock Cards */}
@@ -98,7 +115,7 @@ function App() {
                 <div className={`pnl ${position.unrealizedPnl >= 0 ? 'positive' : 'negative'}`}>
                   {position.unrealizedPnl >= 0 ? '+' : ''}${position.unrealizedPnl.toFixed(2)} ({position.unrealizedPnlPercent.toFixed(2)}%)
                 </div>
-                <div className="size">{position.size} shares</div>
+                <div className="size">{position.quantity} shares</div>
               </div>
             ))}
           </div>
