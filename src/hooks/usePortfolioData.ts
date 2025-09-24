@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { tradingBotAPI, type Position, type Order, type DashboardData } from '../services/api';
+import { tradingBotAPI, type Position, type Order, type Trade, type DashboardData } from '../services/api';
 
 export const usePortfolioData = (useRealData: boolean = false) => {
   const [positions, setPositions] = useState<Position[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
+  const [trades, setTrades] = useState<Trade[]>([]);
   const [totalCash, setTotalCash] = useState<number>(50000);
   const [totalValue, setTotalValue] = useState<number>(0);
   const [totalPnL, setTotalPnL] = useState<number>(0);
@@ -50,6 +51,12 @@ export const usePortfolioData = (useRealData: boolean = false) => {
       setTotalPnL(dashboardResponse.data.portfolio.totalPnL);
       setDayPnL(dashboardResponse.data.portfolio.dayPnL);
 
+      // Fetch trades data
+      const tradesResponse = await tradingBotAPI.getTradesData();
+      if (tradesResponse.success) {
+        setTrades(tradesResponse.data);
+      }
+
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error occurred');
     } finally {
@@ -68,6 +75,7 @@ export const usePortfolioData = (useRealData: boolean = false) => {
   return {
     positions,
     orders,
+    trades,
     totalCash,
     totalValue,
     totalPnL,

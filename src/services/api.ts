@@ -57,6 +57,23 @@ export interface DashboardSummary {
   totalPnL: number;
 }
 
+export interface Trade {
+  _id: string;
+  tradeId: string;
+  symbol: string;
+  strategy: string;
+  entryTime: string;
+  exitTime: string;
+  entryPrice: number;
+  exitPrice: number;
+  quantity: number;
+  realizedPnL: number;
+  pnlPercent: number;
+  duration: number;
+  entryExecutionId: string;
+  exitExecutionId: string;
+}
+
 export interface DashboardData {
   portfolio: Portfolio;
   positions: Position[];
@@ -114,6 +131,29 @@ export class TradingBotAPI {
             totalPnL: 0
           }
         },
+        error: error instanceof Error ? error.message : 'Unknown error'
+      };
+    }
+  }
+
+  // Get trades data
+  async getTradesData(): Promise<ApiResponse<Trade[]>> {
+    try {
+      const response = await fetch(`${this.baseUrl}/demo/trades`);
+      const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to fetch trades data');
+      }
+
+      return {
+        success: true,
+        data: data.data
+      };
+    } catch (error) {
+      return {
+        success: false,
+        data: [],
         error: error instanceof Error ? error.message : 'Unknown error'
       };
     }

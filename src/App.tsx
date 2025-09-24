@@ -4,7 +4,7 @@ import './App.css'
 
 function App() {
   const [useRealData, setUseRealData] = useState(false);
-  const { positions, totalCash, totalValue, totalPnL, dayPnL, orders, loading, error, refreshData } = usePortfolioData(useRealData);
+  const { positions, totalCash, totalValue, totalPnL, dayPnL, orders, trades, loading, error, refreshData } = usePortfolioData(useRealData);
 
 
   if (loading) {
@@ -163,6 +163,66 @@ function App() {
             })}
           </div>
         </div>
+
+        {/* Trades Section */}
+        {trades.length > 0 && (
+          <div className="trades-summary">
+            <h3>Recent Trades</h3>
+            {(() => {
+              const winningTrades = trades.filter(trade => trade.realizedPnL > 0);
+              const losingTrades = trades.filter(trade => trade.realizedPnL < 0);
+              const totalWinnings = winningTrades.reduce((sum, trade) => sum + trade.realizedPnL, 0);
+              const totalLosses = Math.abs(losingTrades.reduce((sum, trade) => sum + trade.realizedPnL, 0));
+              const netBalance = totalWinnings - totalLosses;
+
+              return (
+                <div className="trades-container">
+                  <div className="trades-totals">
+                    <div className="total-winnings">
+                      <span className="label">Total Winnings:</span>
+                      <span className="value positive">+${totalWinnings.toFixed(2)}</span>
+                    </div>
+                    <div className="total-losses">
+                      <span className="label">Total Losses:</span>
+                      <span className="value negative">-${totalLosses.toFixed(2)}</span>
+                    </div>
+                    <div className="net-balance">
+                      <span className="label">Net Balance:</span>
+                      <span className={`value ${netBalance >= 0 ? 'positive' : 'negative'}`}>
+                        {netBalance >= 0 ? '+' : ''}${netBalance.toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div className="trades-list">
+                    {trades.slice(0, 10).map(trade => (
+                      <div key={trade._id} className={`trade-line ${trade.realizedPnL >= 0 ? 'winning' : 'losing'}`}>
+                        <div className="trade-symbol">{trade.symbol}</div>
+                        <div className="trade-details">
+                          <span className="trade-prices">
+                            ${trade.entryPrice.toFixed(2)} → ${trade.exitPrice.toFixed(2)}
+                          </span>
+                          <span className="trade-quantity">{trade.quantity} shares</span>
+                        </div>
+                        <div className="trade-pnl">
+                          <span className={`pnl-value ${trade.realizedPnL >= 0 ? 'positive' : 'negative'}`}>
+                            {trade.realizedPnL >= 0 ? '+' : ''}${trade.realizedPnL.toFixed(2)}
+                          </span>
+                          <span className="pnl-percent">
+                            ({trade.pnlPercent >= 0 ? '+' : ''}{trade.pnlPercent.toFixed(2)}%)
+                          </span>
+                        </div>
+                        <div className="trade-time">
+                          {new Date(trade.exitTime).toLocaleDateString()}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        )}
       </div>
     </div>
   )
