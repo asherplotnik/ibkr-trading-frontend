@@ -194,29 +194,67 @@ function App() {
                     </div>
                   </div>
                   
-                  <div className="trades-list">
-                    {trades.map(trade => (
-                      <div key={trade._id} className={`trade-line ${trade.realizedPnL >= 0 ? 'winning' : 'losing'}`}>
-                        <div className="trade-symbol">{trade.symbol}</div>
-                        <div className="trade-details">
-                          <span className="trade-prices">
-                            ${trade.entryPrice.toFixed(2)} → ${trade.exitPrice.toFixed(2)}
-                          </span>
-                          <span className="trade-quantity">{trade.quantity} shares</span>
-                        </div>
-                        <div className="trade-pnl">
-                          <span className={`pnl-value ${trade.realizedPnL >= 0 ? 'positive' : 'negative'}`}>
-                            {trade.realizedPnL >= 0 ? '+' : ''}${trade.realizedPnL.toFixed(2)}
-                          </span>
-                          <span className="pnl-percent">
-                            ({trade.pnlPercent >= 0 ? '+' : ''}{trade.pnlPercent.toFixed(2)}%)
-                          </span>
-                        </div>
-                        <div className="trade-time">
-                          {new Date(trade.exitTime).toLocaleDateString()}
-                        </div>
+                  <div className="trades-split-container">
+                    <div className="trades-left">
+                      <div className="trades-section-header">
+                        <h4>PROFIT</h4>
                       </div>
-                    ))}
+                      <div className="trades-list">
+                        {winningTrades.map(trade => (
+                          <div key={trade._id} className="trade-line winning">
+                            <div className="trade-symbol">{trade.symbol}</div>
+                            <div className="trade-details">
+                              <span className="trade-prices">
+                                ${trade.entryPrice.toFixed(2)} → ${trade.exitPrice.toFixed(2)}
+                              </span>
+                              <span className="trade-quantity">{trade.quantity} shares</span>
+                            </div>
+                            <div className="trade-pnl">
+                              <span className="pnl-value positive">
+                                +${trade.realizedPnL.toFixed(2)}
+                              </span>
+                              <span className="pnl-percent">
+                                (+{trade.pnlPercent.toFixed(2)}%)
+                              </span>
+                            </div>
+                            <div className="trade-time">
+                              {new Date(trade.exitTime).toLocaleDateString()}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    
+                    <div className="trades-right">
+                      <div className="trades-section-header">
+                        <h4>LOSS</h4>
+                      </div>
+                      <div className="trades-list">
+                        {losingTrades.map(trade => (
+                          <div key={trade._id} className="trade-line losing">
+                            <div className="trade-symbol">{trade.symbol}</div>
+                            <div className="trade-details">
+                              <span className="trade-prices">
+                                ${trade.entryPrice.toFixed(2)} → ${trade.exitPrice.toFixed(2)}
+                              </span>
+                              <span className="trade-quantity">{trade.quantity} shares</span>
+                            </div>
+                            <div className="trade-pnl">
+                              <span className="pnl-value negative">
+                                ${trade.realizedPnL.toFixed(2)}
+                              </span>
+                              <span className="pnl-percent">
+                                ({trade.pnlPercent.toFixed(2)}%)
+                              </span>
+                            </div>
+                            <div className="trade-time">
+                              {new Date(trade.exitTime).toLocaleDateString()}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               );
