@@ -4,6 +4,7 @@ export interface Position {
   currentPrice: number;
   buyPrice: number;
   buyTime: number;
+  buyDate: string;
   size: number;
   unrealizedPnl: number;
   unrealizedPnlPercent: number;
@@ -39,6 +40,7 @@ export class TradingBotAPI {
           currentPrice: 180,
           buyPrice: 150,
           buyTime: 2,
+          buyDate: '2024-01-15',
           size: 8,
           unrealizedPnl: 240,
           unrealizedPnlPercent: 20.0
@@ -48,6 +50,7 @@ export class TradingBotAPI {
           currentPrice: 360,
           buyPrice: 300,
           buyTime: 1,
+          buyDate: '2024-01-16',
           size: 6,
           unrealizedPnl: 360,
           unrealizedPnlPercent: 20.0
@@ -57,6 +60,7 @@ export class TradingBotAPI {
           currentPrice: 420,
           buyPrice: 400,
           buyTime: 3,
+          buyDate: '2024-01-14',
           size: 4,
           unrealizedPnl: 80,
           unrealizedPnlPercent: 5.0
@@ -66,6 +70,7 @@ export class TradingBotAPI {
           currentPrice: 120,
           buyPrice: 100,
           buyTime: 4,
+          buyDate: '2024-01-13',
           size: 12,
           unrealizedPnl: 240,
           unrealizedPnlPercent: 20.0
@@ -75,6 +80,7 @@ export class TradingBotAPI {
           currentPrice: 420,
           buyPrice: 400,
           buyTime: 2,
+          buyDate: '2024-01-15',
           size: 3,
           unrealizedPnl: 60,
           unrealizedPnlPercent: 5.0
@@ -84,6 +90,7 @@ export class TradingBotAPI {
           currentPrice: 210,
           buyPrice: 175,
           buyTime: 1,
+          buyDate: '2024-01-16',
           size: 10,
           unrealizedPnl: 350,
           unrealizedPnlPercent: 20.0
@@ -93,6 +100,7 @@ export class TradingBotAPI {
           currentPrice: 150,
           buyPrice: 135,
           buyTime: 3,
+          buyDate: '2024-01-14',
           size: 5,
           unrealizedPnl: 75,
           unrealizedPnlPercent: 11.1
@@ -102,6 +110,7 @@ export class TradingBotAPI {
           currentPrice: 165,
           buyPrice: 150,
           buyTime: 2,
+          buyDate: '2024-01-15',
           size: 7,
           unrealizedPnl: 105,
           unrealizedPnlPercent: 10.0
@@ -111,6 +120,7 @@ export class TradingBotAPI {
           currentPrice: 540,
           buyPrice: 460,
           buyTime: 1,
+          buyDate: '2024-01-16',
           size: 3,
           unrealizedPnl: 240,
           unrealizedPnlPercent: 17.4
@@ -120,6 +130,7 @@ export class TradingBotAPI {
           currentPrice: 500,
           buyPrice: 470,
           buyTime: 4,
+          buyDate: '2024-01-13',
           size: 4,
           unrealizedPnl: 120,
           unrealizedPnlPercent: 6.4
@@ -129,6 +140,7 @@ export class TradingBotAPI {
           currentPrice: 135,
           buyPrice: 120,
           buyTime: 2,
+          buyDate: '2024-01-15',
           size: 15,
           unrealizedPnl: 225,
           unrealizedPnlPercent: 12.5
@@ -138,6 +150,7 @@ export class TradingBotAPI {
           currentPrice: 52,
           buyPrice: 48,
           buyTime: 3,
+          buyDate: '2024-01-14',
           size: 20,
           unrealizedPnl: 80,
           unrealizedPnlPercent: 8.3
@@ -147,6 +160,7 @@ export class TradingBotAPI {
           currentPrice: 300,
           buyPrice: 270,
           buyTime: 1,
+          buyDate: '2024-01-16',
           size: 6,
           unrealizedPnl: 180,
           unrealizedPnlPercent: 11.1
@@ -156,6 +170,7 @@ export class TradingBotAPI {
           currentPrice: 130,
           buyPrice: 120,
           buyTime: 2,
+          buyDate: '2024-01-15',
           size: 8,
           unrealizedPnl: 80,
           unrealizedPnlPercent: 8.3
@@ -165,6 +180,7 @@ export class TradingBotAPI {
           currentPrice: 600,
           buyPrice: 560,
           buyTime: 1,
+          buyDate: '2024-01-16',
           size: 2,
           unrealizedPnl: 80,
           unrealizedPnlPercent: 7.1
@@ -174,6 +190,7 @@ export class TradingBotAPI {
           currentPrice: 75,
           buyPrice: 70,
           buyTime: 4,
+          buyDate: '2024-01-13',
           size: 25,
           unrealizedPnl: 125,
           unrealizedPnlPercent: 7.1
@@ -183,6 +200,7 @@ export class TradingBotAPI {
           currentPrice: 80,
           buyPrice: 72,
           buyTime: 3,
+          buyDate: '2024-01-14',
           size: 12,
           unrealizedPnl: 96,
           unrealizedPnlPercent: 11.1
@@ -192,6 +210,7 @@ export class TradingBotAPI {
           currentPrice: 300,
           buyPrice: 270,
           buyTime: 2,
+          buyDate: '2024-01-15',
           size: 5,
           unrealizedPnl: 150,
           unrealizedPnlPercent: 11.1
@@ -201,6 +220,7 @@ export class TradingBotAPI {
           currentPrice: 95,
           buyPrice: 90,
           buyTime: 4,
+          buyDate: '2024-01-13',
           size: 18,
           unrealizedPnl: 90,
           unrealizedPnlPercent: 5.6
@@ -210,6 +230,7 @@ export class TradingBotAPI {
           currentPrice: 110,
           buyPrice: 100,
           buyTime: 3,
+          buyDate: '2024-01-14',
           size: 15,
           unrealizedPnl: 150,
           unrealizedPnlPercent: 10.0

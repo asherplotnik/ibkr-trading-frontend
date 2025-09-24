@@ -81,6 +81,7 @@ function App() {
                 <div className="symbol">{position.symbol}</div>
                 <div className="current-price">${position.currentPrice.toFixed(2)}</div>
                 <div className="buy-price">Buy: ${position.buyPrice.toFixed(2)}</div>
+                <div className="buy-date">Purchased: {new Date(position.buyDate).toLocaleDateString()}</div>
                 <div className={`pnl ${position.unrealizedPnl >= 0 ? 'positive' : 'negative'}`}>
                   {position.unrealizedPnl >= 0 ? '+' : ''}${position.unrealizedPnl.toFixed(2)} ({position.unrealizedPnlPercent.toFixed(2)}%)
                 </div>
