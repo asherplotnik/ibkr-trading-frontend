@@ -43,16 +43,8 @@ const PortfolioChart: React.FC<PortfolioChartProps> = ({
     }
   }, [colorKey, propPalette]); // Removed symbols from dependencies to prevent infinite loop
 
-  // Debug logging (only log when palette actually changes)
-  useEffect(() => {
-    console.log('🔍 PortfolioChart Debug:');
-    console.log('  - Symbols:', symbols);
-    console.log('  - Palette:', palette);
-    console.log('  - ColorKey:', colorKey);
-  }, [palette, colorKey]); // Only log when these actually change
   const svgRef = useRef<SVGSVGElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
-  const lastLoggedPalette = useRef<string>('');
   const weightBySize = true; // Always use size weighting
 
   const W = 1100;
@@ -249,14 +241,6 @@ const PortfolioChart: React.FC<PortfolioChartProps> = ({
     svg.appendChild(totalPath);
 
     // Draw each series
-    const currentPaletteString = JSON.stringify(palette);
-    const shouldLog = currentPaletteString !== lastLoggedPalette.current;
-    
-    if (shouldLog) {
-      console.log('🎨 Drawing series with palette:', palette);
-      lastLoggedPalette.current = currentPaletteString;
-    }
-    
     for (const [sym, arr] of Object.entries(series)) {
       let d = '';
       for (let i = 0; i < arr.length; i++) {

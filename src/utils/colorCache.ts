@@ -109,16 +109,12 @@ export const generateColorPalette = (symbols: string[]): { [key: string]: string
 
   let cacheUpdated = false;
 
-  console.log('Generating palette for symbols:', symbols);
-  console.log('Current cache:', cache);
-
   symbols.forEach(symbol => {
     let color;
     
     // If symbol is in cache, use cached color
     if (cache[symbol]) {
       color = cache[symbol];
-      console.log(`Using cached color for ${symbol}: ${color}`);
     } else {
       // Generate new color with some randomness
       const symbolHash = symbol.split('').reduce((a, b) => {
@@ -136,7 +132,6 @@ export const generateColorPalette = (symbols: string[]): { [key: string]: string
       // Add to cache
       cache[symbol] = color;
       cacheUpdated = true;
-      console.log(`Generated new color for ${symbol}: ${color} (hash: ${combinedHash})`);
     }
     
     palette[symbol] = color;
@@ -145,10 +140,7 @@ export const generateColorPalette = (symbols: string[]): { [key: string]: string
   // Save updated cache if we added new colors
   if (cacheUpdated) {
     saveColorCache(cache);
-    console.log('Cache updated and saved');
   }
-
-  console.log('Final palette:', palette);
   return palette;
 };
 
@@ -158,15 +150,8 @@ export const generateColorPalette = (symbols: string[]): { [key: string]: string
 export const clearColorCache = (): void => {
   try {
     localStorage.removeItem(COLOR_CACHE_KEY);
-    console.log('Color cache cleared from localStorage');
   } catch (error) {
     console.warn('Failed to clear color cache:', error);
   }
 };
 
-/**
- * Get all cached colors (useful for debugging)
- */
-export const getAllCachedColors = (): ColorCache => {
-  return loadColorCache();
-};
