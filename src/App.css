@@ -336,7 +336,7 @@
 }
 
 .trades-totals .value.positive {
-  color: #10b981;
+  color: #34d399;
 }
 
 .trades-totals .value.negative {
@@ -359,8 +359,8 @@
 }
 
 .trade-line.winning {
-  background: rgba(16, 185, 129, 0.1);
-  border-left: 3px solid #10b981;
+  background: rgba(52, 211, 153, 0.1);
+  border-left: 3px solid #34d399;
 }
 
 .trade-line.losing {
@@ -412,7 +412,7 @@
 }
 
 .pnl-value.positive {
-  color: #10b981;
+  color: #34d399;
 }
 
 .pnl-value.negative {

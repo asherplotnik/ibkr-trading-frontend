@@ -195,7 +195,7 @@ function App() {
                   </div>
                   
                   <div className="trades-list">
-                    {trades.slice(0, 10).map(trade => (
+                    {trades.map(trade => (
                       <div key={trade._id} className={`trade-line ${trade.realizedPnL >= 0 ? 'winning' : 'losing'}`}>
                         <div className="trade-symbol">{trade.symbol}</div>
                         <div className="trade-details">
