@@ -88,7 +88,7 @@ function App() {
                   const value = (pos.buyPrice || 0) * (pos.quantity || 0);
                   return sum + (isNaN(value) ? 0 : value);
                 }, 0);
-                const totalPnl = positions.reduce((sum, pos) => sum + (pos.unrealizedPnl || 0), 0);
+                const totalPnl = totalCurrent - totalInvested;
                 const percentage = totalInvested > 0 ? ((totalCurrent - totalInvested) / totalInvested) * 100 : 0;
                 
                 return (
