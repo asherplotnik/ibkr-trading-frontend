@@ -16,6 +16,15 @@ export interface ApiResponse<T> {
   error?: string;
 }
 
+export interface PortfolioData {
+  positions: Position[];
+  totalCash: number;
+  // Future fields can be added here
+  // totalValue?: number;
+  // lastUpdated?: string;
+  // accountInfo?: any;
+}
+
 // Mock API endpoints for demo data
 export class TradingBotAPI {
   private baseUrl: string;
@@ -24,10 +33,10 @@ export class TradingBotAPI {
     this.baseUrl = baseUrl;
   }
 
-  // Get demo positions
-  async getDemoPositions(): Promise<ApiResponse<Position[]>> {
+  // Get complete portfolio data (positions + cash + other data)
+  async getPortfolioData(): Promise<ApiResponse<PortfolioData>> {
     try {
-      // Demo positions with 20 stocks - all profitable (5-20% gains)
+      // Demo portfolio data with positions, cash, and room for future data
       const mockPositions: Position[] = [
         {
           symbol: 'NVDA',
@@ -211,38 +220,46 @@ export class TradingBotAPI {
         }
       ];
 
+      const portfolioData: PortfolioData = {
+        positions: mockPositions,
+        totalCash: 50000
+      };
+
       return {
         success: true,
-        data: mockPositions
+        data: portfolioData
       };
     } catch (error) {
       return {
         success: false,
-        data: [],
+        data: { positions: [], totalCash: 0 },
         error: error instanceof Error ? error.message : 'Unknown error'
       };
     }
   }
 
 
-  // Get real positions (for production)
-  async getRealPositions(): Promise<ApiResponse<Position[]>> {
+  // Get real portfolio data (for production)
+  async getRealPortfolioData(): Promise<ApiResponse<PortfolioData>> {
     try {
-      const response = await fetch(`${this.baseUrl}/positions`);
+      const response = await fetch(`${this.baseUrl}/portfolio`);
       const data = await response.json();
       
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to fetch positions');
+        throw new Error(data.error || 'Failed to fetch portfolio data');
       }
 
       return {
         success: true,
-        data: data.positions || []
+        data: {
+          positions: data.positions || [],
+          totalCash: data.totalCash || 0
+        }
       };
     } catch (error) {
       return {
         success: false,
-        data: [],
+        data: { positions: [], totalCash: 0 },
         error: error instanceof Error ? error.message : 'Unknown error'
       };
     }

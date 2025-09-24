@@ -4,7 +4,7 @@ import './App.css'
 
 function App() {
   const [useRealData, setUseRealData] = useState(false);
-  const { positions, loading, error, refreshData } = usePortfolioData(useRealData);
+  const { positions, totalCash, loading, error, refreshData } = usePortfolioData(useRealData);
 
 
   if (loading) {
@@ -90,6 +90,7 @@ function App() {
                 }, 0);
                 const totalPnl = totalCurrent - totalInvested;
                 const percentage = totalInvested > 0 ? ((totalCurrent - totalInvested) / totalInvested) * 100 : 0;
+                const availableCash = (totalCash || 0) - totalInvested;
                 
                 return (
                   <>
@@ -99,7 +100,7 @@ function App() {
                     <div className={`pnl ${totalPnl >= 0 ? 'positive' : 'negative'}`}>
                       {totalPnl >= 0 ? '+' : ''}${totalPnl.toLocaleString()} ({percentage.toFixed(2)}%)
                     </div>
-                    <div className="size">Cash Available: $10,000</div>
+                    <div className="size">Cash Available: ${availableCash.toLocaleString()}</div>
                   </>
                 );
               })()}
